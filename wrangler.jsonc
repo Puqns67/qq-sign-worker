@@ -1,0 +1,15 @@
+{
+  "name": "qq-sign-worker",
+  "compatibility_date": "2026-12-01",
+  "main": "worker.js",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": {
+    "logs": {
+      "enabled": true
+    },
+    "traces": {
+      "enabled": true
+    }
+  }
+}

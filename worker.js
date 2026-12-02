@@ -39,7 +39,7 @@ async function sign(rawUrl) {
   if (json.retcode !== 0 || !json.data || !json.data.url) {
     const msg =
       (json.error && (json.error.message || json.error.code)) || json.message || "";
-    throw new Error(`retcode=${json.retcode} msg=${msg}`);
+    throw new Error(`retcode=${json.retcode} msg="${msg}"`);
   }
   return json.data.url;
 }
@@ -48,13 +48,16 @@ export default {
   async fetch(request, env, ctx) {
     const url = decodeURIComponent(new URL(request.url).pathname).replace(/^\//, "");
     if (!ALLOWED_URL.test(url)) {
+      console.warn({ event: "invalid_url", url });
       return new Response(`invalid url: ${url}`, { status: 400 });
     }
 
     let signed_url;
     try {
       signed_url = await sign(url);
+      console.info({ event: "sign_success", signed_url });
     } catch (e) {
+      console.error({ event: "sign_error", url, error: e.message });
       return new Response(`sign error: ${e.message}`, { status: 502 });
     }
 
